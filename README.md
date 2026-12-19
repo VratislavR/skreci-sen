@@ -1,15 +1,16 @@
-# Škrečí sen
+# Škrečkov sen 🐹
 
-Online finančná hra pre 1. stupeň ZŠ (6 – 10 rokov). Škrečky obchádzajú okruh 28 políčok, zarábajú drobnými prácami,
-dostávajú vreckové a šetria do prasiatka na svoj sen. Na každom kroku sa rozhodujú: chcem to, alebo to potrebujem?
+Milá online hra o peniažkoch pre detičky z 1. stupňa ZŠ (6 – 10 rokov). Škrečko a škrečka pobehujú po 28 farebných políčkach,
+pomáhajú susedom a babičke, dostávajú vreckové a kŕmia prasiatko, aby si splnili svoj sen. Na každom kroku sa rozhodujú:
+chcem to, alebo to naozaj potrebujem? Hrá sa na jednom počítači s rodičmi doma alebo s pani učiteľkou v triede.
 
 **Hrať:** https://vratislavr.github.io/skreci-sen/ (po zapnutí GitHub Pages)
 
 ## Ako sa hrá
 
-1. Vyber počet hráčov (1 – 4), každému meno, postavu (škrečok / škrečica) a farbu. Ktorýkoľvek hráč môže byť počítač.
-2. Každý si vylosuje **sen** s cenou (napr. bicykel 90 €, korčule 70 €). Na začiatku má 20 € v peňaženke, prasiatko je prázdne.
-3. Hádžeš kockou a škrečok beží po políčkach:
+1. Vyber, koľko škrečkov sa hrá (1 – 4), každému meno, postavičku (škrečko / škrečka) a farbu oblečka. Ktoréhokoľvek môže hrať počítač.
+2. Každý si vylosuje **sen** s cenou (napr. bicykel 90 €, korčule 70 €). Na začiatku má 20 € v peňaženke, prasiatko je zatiaľ hladné.
+3. Hádžeš kocôčkou a škrečko cupitá po políčkach:
 
 | Políčko | Čo sa stane |
 |---|---|
@@ -18,14 +19,14 @@ dostávajú vreckové a šetria do prasiatka na svoj sen. Na každom kroku sa ro
 | ✏️ Potrebujem (červené) | musíš zaplatiť; ak v peňaženke chýba, berie sa z prasiatka |
 | 🍭 Chcem (oranžové) | kúpiš si to (dostaneš úsmev), alebo odoláš? |
 | ❓ Tajomná karta | 18 kariet: dary, nájdená peňaženka, reklama, podvod, zľava či zdraženie sna, počtárske príklady |
-| 🐷 Prasiatko | prelož peniaze z peňaženky do prasiatka |
-| ❤️ Darovanie | daruj 5 € a získaš úsmev |
-| 🤒 Chrípka | vynecháš kolo |
+| 🐷 Prasiatko | nakŕm ho peniažkami z peňaženky |
+| ❤️ Darček | daruj 5 € a získaš úsmev |
+| 🤒 Nádcha | jedno kolo si oddýchneš pod perinkou |
 
 4. Keď máš dosť na svoj sen, kúpiš si ho. Hra končí, keď si všetci splnia sen, alebo po zvolenom počte kôl (10 / 15 / 20).
 
-**Dvaja víťazi:** 🏆 *Sporivý škrečok* (kto si sen splní prvý) a 😊 *Najveselší škrečok* (najviac úsmevov za radosť a pomoc druhým).
-Na konci sú otázky na rozhovor v triede a **záznamové listy** všetkých hráčov (príjem, výdavok, do prasiatka, peňaženka, prasiatko), ktoré sa dajú vytlačiť.
+**Dve ceny:** 🏆 *Sporivý škrečko / Sporivá škrečka* (kto si sen splní prvý) a 😊 *Najveselšie srdiečko* (najviac úsmevov za radosť a pomoc druhým),
+aby sa tešilo viac detí. Na konci sú otázky na rozhovor pre rodičov a pani učiteľky a **zápisníčky** (štruktúrovaný záznamový list) všetkých hráčov (príjem, výdavok, do prasiatka, peňaženka, prasiatko), ktoré sa dajú vytlačiť.
 
 Hra sa hrá na jednom zariadení (počítač alebo projektor v triede). Rozohratá hra sa ukladá v prehliadači.
 
@@ -37,7 +38,9 @@ viac víťazov), a pridáva štyri mechaniky, ktoré tam chýbajú:
 - **políčka s voľbou** – dieťa samo rozhoduje medzi míňaním a sporením,
 - **prasiatko s odmenou** – oddelené úspory, ktoré pri Štarte „úročia“,
 - **cieľ sporenia** – sen s cenou, z marketingu sa stáva mechanika,
-- **štruktúrovaný záznamový list** – dieťa vidí tok peňazí, nielen kôpku bankoviek.
+- **zápisníček (štruktúrovaný záznamový list)** – dieťa vidí tok peňazí, nielen kôpku bankoviek.
+
+Texty sú písané milo a so zdrobneninami, aby boli blízke malým deťom a zároveň sa páčili rodičom.
 
 Všetky sumy sú po 5 €, aby sa dali vyskladať bankovkami 5, 10, 20, 50 a 100 €. Peňaženka aj prasiatko sa zobrazujú ako bankovky.
 

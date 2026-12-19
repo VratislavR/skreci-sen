@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Škrečí sen</title>
-<meta name="description" content="Finančná hra pre 1. stupeň ZŠ: škrečky šetria do prasiatka na svoj sen a učia sa, čo je chcem a čo potrebujem.">
+<title>Škrečkov sen</title>
+<meta name="description" content="Milá finančná hra pre detičky z 1. stupňa ZŠ: škrečko a škrečka šetria do prasiatka na svoj sen a učia sa, čo chcú a čo naozaj potrebujú.">
 <link rel="icon" href="assets/hamster-mask.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 </head>
 <body data-theme="skrecky">
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><div><strong>Škrečí sen</strong><small>Finančná hra pre 1. stupeň ZŠ</small></div></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><strong>Škrečkov sen</strong><small>Hravé šetrenie pre detičky z 1. stupňa</small></div></div>
   <div class="zvuk" role="group" aria-label="Hudba a zvuk">
     <button class="btn ghost" id="btn-hudba" aria-pressed="true" title="Zapnúť alebo vypnúť hudbu">♪ Hudba</button>
     <select id="styl-hudby" aria-label="Štýl hudby"></select>
@@ -30,9 +30,9 @@
 <!-- 1. nastavenie -->
 <main id="setup" class="setup">
   <section class="box">
-    <h1>Na čo budeš šetriť?</h1>
-    <p class="muted">Každý škrečok si vylosuje svoj sen. Zarábaš drobnými prácami, dostávaš vreckové a rozhoduješ sa: dám peniaze do prasiatka, alebo si niečo kúpim hneď?</p>
-    <div class="riadok" role="group" aria-label="Počet hráčov"><span>Počet hráčov</span><div class="btns" id="pocet"></div></div>
+    <h1>O čom snívaš? 🐹</h1>
+    <p class="muted">Každý škrečko a každá škrečka si vylosuje svoj sen. Pomáhaš susedom a babičke, dostávaš vreckové a rozhoduješ sa: nakŕmim prasiatko, alebo si niečo kúpim hneď?</p>
+    <div class="riadok" role="group" aria-label="Počet škrečkov"><span>Koľko škrečkov sa hrá?</span><div class="btns" id="pocet"></div></div>
   </section>
   <section class="hraci-setup" id="hraci-setup"></section>
   <section class="box nastavenia">
@@ -42,20 +42,20 @@
     <label>Rýchlosť ťahov počítača
       <select id="rychlost"><option value="1.6">Pomaly</option><option value="1">Normálne</option><option value="0.45">Rýchlo</option></select>
     </label>
-    <div class="btns"><button class="btn primary big" id="btn-losuj">Losovať sny</button><button class="btn" id="btn-pokracuj" hidden>Pokračovať v rozohratej hre</button></div>
+    <div class="btns"><button class="btn primary big" id="btn-losuj">Vylosovať sny ✨</button><button class="btn" id="btn-pokracuj" hidden>Pokračovať v rozohratej hre</button></div>
   </section>
   <section class="box">
-    <h2>Políčka</h2>
+    <h2>Čo je na políčkach</h2>
     <ul class="legenda" id="legenda"></ul>
-    <p class="muted">Prechodom cez Štart dostaneš vreckové. Prasiatko ti vtedy pridá odmenu: 5 € za každých 50 €, ktoré v ňom máš. Keď máš dosť na svoj sen, kúpiš si ho. Vyhráva, kto si sen splní prvý. Druhú cenu dostane ten, kto nazbiera najviac úsmevov.</p>
+    <p class="muted">Na Štarte dostaneš vreckové a prasiatko ti za šetrenie pridá 5 € za každých 50 €, ktoré v ňom máš. Keď nazbieraš dosť, kúpiš si svoj sen. Cenu dostane škrečko, ktorý si sen splní prvý, aj ten, kto nazbiera najviac úsmevov za radosť a pomoc druhým.</p>
   </section>
 </main>
 
 <!-- 2. losovanie snov -->
 <main id="losovanie" class="setup" hidden>
-  <section class="box"><h1>Vaše sny</h1><p class="muted">Toľko musíte našetriť. Na začiatku má každý v peňaženke trochu peňazí a prasiatko je prázdne.</p></section>
+  <section class="box"><h1>Vaše sny</h1><p class="muted">Toľko treba našetriť. Na začiatku má každý v peňaženke pár peniažkov a prasiatko je zatiaľ hladné.</p></section>
   <section class="los" id="los"></section>
-  <div class="btns center-btns"><button class="btn primary big" id="btn-start">Začať hru</button></div>
+  <div class="btns center-btns"><button class="btn primary big" id="btn-start">Poďme na to! 🐹</button></div>
 </main>
 
 <!-- 3. hra -->
@@ -64,11 +64,11 @@
     <div class="board ring" id="board"></div>
     <div class="banner" id="banner" aria-live="polite"></div>
   </section>
-  <ul class="rohy" id="rohy" aria-label="Hráči"></ul>
+  <ul class="rohy" id="rohy" aria-label="Škrečkovia"></ul>
   <aside class="pravy" aria-label="Peniaze hráča na ťahu">
     <div class="zalozky" role="tablist" id="zalozky">
       <button role="tab" data-zal="peniaze" aria-selected="true">Moje peniaze</button>
-      <button role="tab" data-zal="list" aria-selected="false">Záznamový list</button>
+      <button role="tab" data-zal="list" aria-selected="false">Zápisníček</button>
     </div>
     <div class="obsah" id="panel" role="tabpanel"></div>
   </aside>
