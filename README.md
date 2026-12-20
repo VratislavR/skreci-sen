@@ -1,6 +1,6 @@
 # Škrečkov sen 🐹
 
-Milá online hra o peniažkoch pre detičky z 1. stupňa ZŠ (6 – 10 rokov). Škrečko a škrečka pobehujú po 28 farebných políčkach,
+Milá online hra o peniažkoch pre detičky z 1. stupňa ZŠ (6 – 10 rokov). Škrečko a škrečka pobehujú po 30 farebných políčkach,
 pomáhajú susedom a babičke, dostávajú vreckové a kŕmia prasiatko, aby si splnili svoj sen. Na každom kroku sa rozhodujú:
 chcem to, alebo to naozaj potrebujem? Hrá sa na jednom počítači s rodičmi doma alebo s pani učiteľkou v triede.
 
@@ -9,7 +9,7 @@ chcem to, alebo to naozaj potrebujem? Hrá sa na jednom počítači s rodičmi d
 ## Ako sa hrá
 
 1. Vyber, koľko škrečkov sa hrá (1 – 4), každému meno, postavičku (škrečko / škrečka) a farbu oblečka. Ktoréhokoľvek môže hrať počítač.
-2. Každý si vylosuje **sen** s cenou (napr. bicykel 90 €, korčule 70 €). Na začiatku má 20 € v peňaženke, prasiatko je zatiaľ hladné.
+2. Každý si vylosuje **sen** s cenou (napr. bicykel 105 €, kolobežka 75 €). Na začiatku má 20 € v peňaženke, prasiatko je zatiaľ hladné.
 3. Hádžeš kocôčkou a škrečko cupitá po políčkach:
 
 | Políčko | Čo sa stane |
@@ -20,7 +20,9 @@ chcem to, alebo to naozaj potrebujem? Hrá sa na jednom počítači s rodičmi d
 | 🍭 Chcem (oranžové) | kúpiš si to (dostaneš úsmev), alebo odoláš? |
 | ❓ Tajomná karta | 18 kariet: dary, nájdená peňaženka, reklama, podvod, zľava či zdraženie sna, počtárske príklady |
 | 🐷 Prasiatko | nakŕm ho peniažkami z peňaženky |
-| ❤️ Darček | daruj 5 € a získaš úsmev |
+| ❤️ Darček | daruj 5 € do zbierky a získaš úsmev |
+| 🤝 Pomôž kamarátovi | daruj 5 € škrečkovi, ktorý má najmenej peniažkov; on ich dostane a ty získaš úsmev |
+| 💌 Darček od krstnej mamy | vzácne veľké políčko: +50 € |
 | 🤒 Nádcha | jedno kolo si oddýchneš pod perinkou |
 
 4. Keď máš dosť na svoj sen, kúpiš si ho. Hra končí, keď si všetci splnia sen, alebo po zvolenom počte kôl (10 / 15 / 20).
@@ -40,13 +42,17 @@ viac víťazov), a pridáva štyri mechaniky, ktoré tam chýbajú:
 - **cieľ sporenia** – sen s cenou, z marketingu sa stáva mechanika,
 - **zápisníček (štruktúrovaný záznamový list)** – dieťa vidí tok peňazí, nielen kôpku bankoviek.
 
+Z analýzy skutočnej dosky VR€CKOVÉ hra preberá ešte tri nápady (vlastným spôsobom): **pomoc kamarátovi** ako jedinú interakciu
+medzi hráčmi, **jedno vzácne veľké políčko** pre napätie a **väčší rozptyl výdavkov** (Školské potreby −20 €). Dve kocky a tri figúrky
+na hráča hra zámerne nepreberá, pre prvákov by boli zbytočne zložité.
+
 Texty sú písané milo a so zdrobneninami, aby boli blízke malým deťom a zároveň sa páčili rodičom.
 
 Všetky sumy sú po 5 €, aby sa dali vyskladať bankovkami 5, 10, 20, 50 a 100 €. Peňaženka aj prasiatko sa zobrazujú ako bankovky.
 
 ## Kalibrácia
 
-`npm test` odohrá 300 partií 4 počítačových hráčov po 15 kôl. Sen si splní ~64 % hráčov, prvý sen padne okolo 8. kola,
+`npm test` odohrá 300 partií 4 počítačových hráčov po 15 kôl. Sen si splní ~62 % hráčov, prvý sen padne okolo 8. kola,
 takže sa hra zmestí do vyučovacej hodiny. Počítač dáva príjmy väčšinou do prasiatka a občas si niečo kúpi.
 
 ## Vývoj

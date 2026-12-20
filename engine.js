@@ -101,10 +101,18 @@ async function akcia(g, io, p) {
     return ukaz(io, p, { ...k, fx: 'dazd', text: rod(p, 'Hapčí! Chytila ťa nádcha. Zababuš sa do perinky a jedno kolo si oddýchni.') });
   }
   if (f.t === 'T') {
+    // kamarát = ten, kto ešte šetrí a má najmenej peniažkov; bez neho sa darček dáva do zbierky
+    const kam = f.kamarat ? g.hraci.filter(x => x !== p && x.splnene === null).sort((a, b) => spolu(a) - spolu(b))[0] : null;
+    if (f.kamarat && !kam) k.nazov = 'Zbierka v škole';
+    const komu = kam ? `${kam.meno} má zatiaľ najmenej peniažkov. Daruješ ${kam.zena ? 'jej' : 'mu'} ${f.suma} € z peňaženky?` : `Daruješ ${f.suma} € z peňaženky?`;
     if (p.penazenka < f.suma) return ukaz(io, p, { ...k, text: `Darovať sa dá ${f.suma} €, ale v peňaženke máš len ${p.penazenka} €. Nevadí, pomôcť sa dá aj milým slovom.` });
-    const v = await io.karta(p, { ...k, text: `Daruješ ${f.suma} € z peňaženky?`, poucenie: 'Pomáhať druhým hreje pri srdiečku. Za dar dostaneš úsmev.' },
+    const v = await io.karta(p, { ...k, text: komu, poucenie: kam ? 'Kamaráti si pomáhajú. Za dar dostaneš úsmev.' : 'Pomáhať druhým hreje pri srdiečku. Za dar dostaneš úsmev.' },
       [`Darujem ${f.suma} € ❤️`, 'Tentoraz nie'], rnd(g) < 0.6 ? 0 : 1);
-    if (v === 0) { p.penazenka -= f.suma; p.usmevy++; zapis(p, f.nazov, { vydavok: f.suma }); log(g, p, `daroval(a) ${f.suma} €.`); await ukaz(io, p, { ...k, ikona: '❤️', nazov: 'Ďakujeme!', fx: 'srdce', text: 'Si zlatíčko. Za dar dostávaš úsmev.' }); }
+    if (v === 0) {
+      p.penazenka -= f.suma; p.usmevy++; zapis(p, kam ? `Darček pre: ${kam.meno}` : k.nazov, { vydavok: f.suma }); log(g, p, `daroval(a) ${f.suma} €${kam ? ` pre: ${kam.meno}` : ''}.`);
+      if (kam) { kam.penazenka += f.suma; zapis(kam, `Darček od: ${p.meno}`, { prijem: f.suma }); }
+      await ukaz(io, p, { ...k, ikona: '❤️', nazov: 'Ďakujeme!', fx: 'srdce', text: kam ? `${kam.meno} sa veľmi teší. Za dar dostávaš úsmev.` : 'Si zlatíčko. Za dar dostávaš úsmev.' });
+    }
     return;
   }
   if (f.t === 'R') {

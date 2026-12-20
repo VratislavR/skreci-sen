@@ -39,6 +39,17 @@ test('záznamový list sedí so stavom peňazí a nič neklesne pod nulu', async
   }
 });
 
+test('darček kamarátovi: peniažky prejdú k inému škrečkovi, nikam sa nestratia', async () => {
+  let darovane = 0;
+  for (let s = 1; s <= 80; s++) {
+    const g = await partia(s), r = g.hraci.flatMap(p => p.zaznam);
+    const dal = r.filter(x => x.co.startsWith('Darček pre:')).reduce((a, x) => a + x.vydavok, 0);
+    assert.equal(dal, r.filter(x => x.co.startsWith('Darček od:')).reduce((a, x) => a + x.prijem, 0), `seed ${s}`);
+    darovane += dal;
+  }
+  assert.ok(darovane > 0, 'políčko kamaráta sa v hre vyskytuje');
+});
+
 test('kalibrácia: sen sa dá splniť za vyučovaciu hodinu, ale nie hneď', async () => {
   let splnene = 0, hracov = 0, kola = [], prve = [];
   for (let s = 1; s <= 300; s++) {

@@ -19,7 +19,7 @@ const pc = (p, ms) => (p.ai ? ms * tempoPC : ms);
 const LEGENDA = [
   ['V', '🏁', 'Štart', `vreckové ${VRECKOVE} € a odmena od prasiatka`], ['P', '🐕', 'Zarobíš', 'peniažky dáš do prasiatka, alebo do peňaženky?'],
   ['E', '✏️', 'Potrebujem', 'toto treba zaplatiť'], ['D', '🍭', 'Chcem', 'kúpiš si to, alebo odoláš?'], ['S', '❓', 'Tajomná karta', 'malé prekvapenie'],
-  ['R', '🐷', 'Prasiatko', 'nakŕm ho peniažkami z peňaženky'], ['T', '❤️', 'Darček', 'pomôž druhým a získaš úsmev'], ['O', '🤒', 'Nádcha', 'jedno kolo si oddýchneš'],
+  ['R', '🐷', 'Prasiatko', 'nakŕm ho peniažkami z peňaženky'], ['T', '❤️', 'Darček', 'pomôž druhým aj kamarátovi a získaš úsmev'], ['O', '🤒', 'Nádcha', 'jedno kolo si oddýchneš'],
 ];
 $('legenda').innerHTML = LEGENDA.map(([t, i, n, x]) => `<li><span class="chip" data-t="${t}">${i}</span><b>${n}</b> – ${x}</li>`).join('');
 

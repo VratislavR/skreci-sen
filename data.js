@@ -8,26 +8,27 @@ export const BANKOVKY = [100, 50, 20, 10, 5];
 
 // Sen = cieľ sporenia, každý si jeden vylosuje.
 export const SNY = [
-  { ikona: '🚲', nazov: 'Bicykel', cena: 90 },
-  { ikona: '🛼', nazov: 'Kolieskové korčule', cena: 70 },
-  { ikona: '🛴', nazov: 'Kolobežka', cena: 60 },
-  { ikona: '🏰', nazov: 'Stavebnica hrad', cena: 80 },
-  { ikona: '🎸', nazov: 'Detská gitara', cena: 80 },
-  { ikona: '🔭', nazov: 'Ďalekohľad', cena: 75 },
-  { ikona: '⚽', nazov: 'Loptička a dres', cena: 60 },
-  { ikona: '⛺', nazov: 'Stan na výlety s rodinkou', cena: 70 },
+  { ikona: '🚲', nazov: 'Bicykel', cena: 105 },
+  { ikona: '🛼', nazov: 'Kolieskové korčule', cena: 85 },
+  { ikona: '🛴', nazov: 'Kolobežka', cena: 75 },
+  { ikona: '🏰', nazov: 'Stavebnica hrad', cena: 95 },
+  { ikona: '🎸', nazov: 'Detská gitara', cena: 95 },
+  { ikona: '🔭', nazov: 'Ďalekohľad', cena: 90 },
+  { ikona: '⚽', nazov: 'Loptička a dres', cena: 75 },
+  { ikona: '⛺', nazov: 'Stan na výlety s rodinkou', cena: 85 },
 ];
 
 // Políčka dosky. t = typ (farba ako v hre Von z klietky):
 // V štart, P príjem, E výdavok (potrebujem), D lákadlo (chcem), S tajomná karta, R prasiatko, T darovanie, O vynechaj kolo
-const F = (t, ikona, nazov, suma = 0) => ({ t, ikona, nazov, suma });
+// kamarat = darček ide škrečkovi, ktorý má najmenej peniažkov (jediná pomoc medzi hráčmi)
+const F = (t, ikona, nazov, suma = 0, kamarat = false) => ({ t, ikona, nazov, suma, kamarat });
 export const DOSKA = [
   F('V', '🏁', 'Štart · vreckové', VRECKOVE),
   F('P', '🐕', 'Venčíš susedkinho psíka', 10),
   F('D', '🍭', 'Cukríky v obchodíku', 5),
   F('S', '❓', 'Tajomná karta'),
   F('P', '🛒', 'Nakúpiš babičke', 5),
-  F('E', '✏️', 'Zošity a pastelky', 10),
+  F('E', '✏️', 'Školské potreby', 20),
   F('R', '🐷', 'Prasiatko'),
   F('P', '🍋', 'Stánok s limonádkou', 20),
   F('D', '🎮', 'Hra do mobilu', 15),
@@ -36,12 +37,14 @@ export const DOSKA = [
   F('P', '🚗', 'Umyješ autíčko ockovi', 10),
   F('E', '🎁', 'Darček pre kamarátku', 10),
   F('O', '🤒', 'Nádcha – kolo oddychuješ'),
+  F('P', '💌', 'Darček od krstnej mamy', 50),
   F('P', '🧸', 'Burza starých hračiek', 15),
   F('D', '🍦', 'Zmrzlinka', 5),
   F('S', '❓', 'Tajomná karta'),
   F('E', '🚌', 'Výlet so školou', 15),
   F('R', '🐷', 'Prasiatko'),
   F('P', '🍂', 'Hrabeš lístie v záhradke', 10),
+  F('T', '🤝', 'Pomôž kamarátovi', 5, true),
   F('D', '🃏', 'Zberateľské kartičky', 10),
   F('S', '❓', 'Tajomná karta'),
   F('P', '🌷', 'Polievaš susedove kvetinky', 5),
