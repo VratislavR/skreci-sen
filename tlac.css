@@ -1,0 +1,88 @@
+/* Škrečkov sen na tlač: strany A4, rozmery v mm. Farby políčok a písmo z styles.css (téma skrecky). */
+@page { size: A4; margin: 8mm; }
+body { background: #e9e2d6; margin: 0; font: 11pt/1.4 var(--font-b); color: var(--fg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lista { position: sticky; top: 0; z-index: 2; padding: .6rem 1rem; background: #3b2412; color: #fff; font-family: var(--font-b); }
+.lista a { color: #ffd8a8; } .lista button { font: inherit; cursor: pointer; }
+.strana { width: 194mm; height: 280mm; margin: 10mm auto; padding: 0; background: #fff; overflow: hidden; position: relative; box-shadow: 0 4px 20px #0002; }
+@media print { body { background: #fff; } .lista { display: none; } .strana { margin: 0; box-shadow: none; break-after: page; } }
+h1, h2, h3 { font-family: var(--font-h); margin: 0; line-height: 1.1; }
+h1 { font-size: 22pt; color: #9a3412; } h2 { font-size: 14pt; margin: 4mm 0 1.5mm; color: #3b2412; }
+.hl { display: flex; gap: 3mm; align-items: center; margin-bottom: 4mm; } .hl p { margin: 1mm 0 0; color: var(--muted); font-size: 10pt; }
+.logo { display: inline-block; flex: none; width: 13mm; height: 13mm; background: #ea7a1a; -webkit-mask: url(assets/hamster-mask.png) center/contain no-repeat; mask: url(assets/hamster-mask.png) center/contain no-repeat; }
+.hl.mini { margin-bottom: 1.5mm; gap: 2mm; } .hl.mini .logo { width: 8mm; height: 8mm; } .hl.mini h1 { font-size: 14pt; } .hl.mini p { font-size: 8.5pt; margin: 0; }
+.navod { font-size: 9.5pt; color: var(--muted); margin: 2mm 0 0; }
+.skrecok { display: block; width: 100%; height: auto; }
+
+/* obsah */
+.obsah-t, .typy, .zap { width: 100%; border-collapse: collapse; }
+.obsah-t th, .obsah-t td { border-bottom: 1px solid #ecd8b6; padding: 2mm; text-align: left; }
+.obal { display: flex; justify-content: center; gap: 8mm; margin: 10mm 0; } .obal .skrecok { width: 32mm; }
+.autor { position: absolute; bottom: 0; left: 0; font-size: 9pt; color: var(--muted); }
+
+/* pravidlá */
+.dva { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; font-size: 9.6pt; }
+.dva ol, .dva ul { margin: 0; padding-left: 5mm; } .dva li { margin-bottom: 1mm; } .dva p { margin: 0 0 1.5mm; }
+.typy td { padding: 1.2mm 1mm; vertical-align: top; border-bottom: 1px solid #f1e4cc; font-size: 9pt; }
+.chip { display: inline-grid; place-items: center; width: 9mm; height: 9mm; border-radius: 2.5mm; background: var(--fc); font-size: 14pt; }
+.tip { background: #fff3dc; border-radius: 3mm; padding: 2mm 3mm; }
+
+/* doska: dve polovice po 132,5 mm, spolu kruh 265 mm */
+.pol { width: 132.5mm; height: 265mm; overflow: hidden; margin: 0 auto; }
+.pol.lava { border-right: .4mm dashed #888; } .pol.prava { border-left: .4mm dashed #888; }
+.doska-svg { width: 265mm; height: 265mm; display: block; }
+.prava .doska-svg { margin-left: -132.5mm; }
+.doska-svg .seg path { fill: var(--fc); stroke: #fff3dc; stroke-width: 4; }
+.doska-svg text { text-anchor: middle; dominant-baseline: central; font-family: var(--font-h); }
+.doska-svg .ik { font-size: 34px; } .doska-svg .su { font-size: 26px; font-weight: 800; fill: var(--oc); }
+.doska-svg .me { font-size: 10.5px; font-weight: 700; fill: var(--oc); }
+.doska-svg .ti { font-size: 52px; font-weight: 800; fill: #9a3412; } .doska-svg .kar { font-size: 70px; }
+.doska-svg .kar2 { font-size: 30px; font-weight: 700; fill: #7048e8; } .doska-svg .po { font-size: 22px; font-weight: 700; fill: #7a5a3c; }
+.doska-svg .sipka { font-size: 22px; font-weight: 800; fill: #9a3412; }
+
+/* karty 63 × 88 mm, 3 × 3 na strane */
+.mriezka-k { display: grid; grid-template-columns: repeat(3, 63mm); grid-auto-rows: 88mm; justify-content: center; }
+.karta { border: .3mm dashed #999; padding: 4mm; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; position: relative; }
+.karta .ik { font-size: 26pt; line-height: 1.1; } .karta h3 { font-size: 12.5pt; margin: 1mm 0 1.5mm; color: #3b2412; }
+.karta p { margin: 0 0 1.5mm; font-size: 8.6pt; line-height: 1.3; }
+.tajomna { border-top: 4mm solid #7048e8; } .tajomna .akcia { font-weight: 800; background: #f3eefb; border-radius: 2mm; padding: 1.2mm 2mm; }
+.tajomna .pouc { font-size: 7.8pt; color: var(--muted); }
+.odp { position: absolute; bottom: 2mm; left: 0; right: 0; transform: rotate(180deg); font-size: 7.5pt; color: #999; }
+.sen { border-top: 4mm solid #fcc419; justify-content: center; } .sen small { color: var(--muted); } .sen .ik { font-size: 40pt; }
+.sen .cena { font: 800 22pt var(--font-h); color: #b45309; margin-bottom: 2mm; }
+.rub { justify-content: center; gap: 3mm; background: repeating-linear-gradient(45deg, #7048e8 0 6mm, #7f5af0 6mm 12mm); color: #fff; }
+.rub .logo { width: 22mm; height: 22mm; background: #fff; } .rub b { font: 800 24pt var(--font-h); }
+.rub.sen-rub { background: repeating-linear-gradient(45deg, #f59f00 0 6mm, #fcc419 6mm 12mm); } .sen-rub b { font-size: 15pt; }
+
+/* hracie peniaze 90 × 42 mm */
+.mriezka-bk { display: grid; grid-template-columns: repeat(2, 90mm); grid-auto-rows: 42mm; justify-content: center; }
+.bk { border: .3mm dashed #999; background: var(--c); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 4mm;
+  background-image: radial-gradient(circle at 50% 50%, #ffffff40 0 30%, transparent 31%); }
+.bk b { font: 800 24pt var(--font-h); text-shadow: 0 1px 2px #0004; } .bk .h2 { transform: rotate(180deg); }
+.bk .mid { display: flex; align-items: center; gap: 2mm; font: 800 9pt/1.1 var(--font-h); text-align: center; } .bk .mid .skrecok { width: 15mm; }
+.bk small { font: 600 7pt var(--font-b); }
+
+/* hráčska doska */
+.meno { font: 700 12pt var(--font-h); margin-bottom: 4mm; } .meno span { display: inline-block; width: 55mm; border-bottom: .4mm solid #3b2412; }
+.meno span.kr { width: 15mm; }
+.hrac { display: grid; grid-template-columns: 70mm 1fr; grid-template-rows: 86mm 86mm 42mm; gap: 4mm; }
+.miesto { border: .8mm dashed #e9b86a; border-radius: 6mm; padding: 4mm; }
+.miesto h2 { margin: 0 0 1mm; font-size: 18pt; } .miesto p { margin: 0; font-size: 9.5pt; color: var(--muted); }
+.sen-m { grid-row: span 2; display: grid; place-items: center; text-align: center; color: var(--muted); } .sen-m span { font-size: 40pt; opacity: .3; }
+.pras { background: #ffe3ec; border-color: #e64980; } .pen { background: #fff3bf; border-color: #f59f00; } .usm { grid-column: span 2; background: #ebfbee; border-color: #2f9e44; }
+
+/* úsmevy a kocka */
+.usmevy { display: grid; grid-template-columns: repeat(7, 25mm); grid-auto-rows: 25mm; justify-content: center; }
+.usmevy span { display: grid; place-items: center; font-size: 30pt; border: .3mm dashed #ccc; border-radius: 50%; background: #fff9db; }
+.kocka-siet { display: block; width: 120mm; margin: 8mm auto 0; }
+
+/* figúrky: pás chlopňa | zadná strana | predná strana | chlopňa, prekladá sa po prerušovaných čiarach */
+.figurky { display: grid; grid-template-columns: repeat(4, 44mm); gap: 4mm; justify-content: center; }
+.fig { border: .3mm solid #999; }
+.fig > div { height: 48mm; padding: 2mm 5mm; border-bottom: .3mm dashed #999; } .fig > div:last-child { border: 0; }
+.fig .zad { transform: rotate(180deg); } .fig .podst { height: 12mm; background: #f1e4cc; }
+.fig .pred .skrecok, .fig .zad .skrecok { height: 100%; width: auto; margin: 0 auto; }
+
+/* zápisníček */
+.zap th { font: 700 9pt var(--font-h); background: #fde9c8; padding: 1.8mm; border: .3mm solid #e9b86a; }
+.zap td { height: 8.6mm; border: .3mm solid #e9b86a; text-align: center; font-size: 10pt; }
+.zap td:nth-child(2) { width: 70mm; text-align: left; padding-left: 2mm; }

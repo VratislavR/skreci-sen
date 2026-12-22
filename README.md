@@ -32,6 +32,18 @@ aby sa tešilo viac detí. Na konci sú otázky na rozhovor pre rodičov a pani 
 
 Hra sa hrá na jednom zariadení (počítač alebo projektor v triede). Rozohratá hra sa ukladá v prehliadači.
 
+## Verzia na tlač (stolová hra)
+
+[skreckov-sen-na-tlac.pdf](skreckov-sen-na-tlac.pdf) obsahuje 17 strán A4, ktoré stačí vytlačiť a vystrihnúť:
+pravidlá, hraciu dosku na zlepenie z dvoch polovíc, 8 kariet snov, 18 tajomných kariet aj s rubmi, hráčsku dosku
+(prasiatko, peňaženka, úsmevy), hracie peniaze 5 – 100 € („škrečie eurá“, zámerne iné ako skutočné bankovky),
+úsmevy, papierovú kocku, 8 stojacich figúrok a zápisníček. Bankára robí rodič alebo pani učiteľka.
+
+Na papieri deti s peniažkami narábajú vlastnými rukami: počítajú, rozmieňajú a vydávajú. Online verzia za ne počíta sama.
+
+PDF vzniká zo stránky [tlac.html](tlac.html), ktorá berie sumy a karty z `data.js`. Keď v hre zmeníš čísla,
+otvor `tlac.html` v prehliadači a vytlač ju (alebo ulož ako PDF). Počtárske karty majú na papieri pevné príklady.
+
 ## Prečo takto
 
 Hra vychádza z analýzy stolovej hry VR€CKOVÉ (EFC). Preberá to, čo funguje (kocka, farebné políčka s detskými príbehmi, bankovky,
