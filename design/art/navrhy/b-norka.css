@@ -1,0 +1,17 @@
+/* Smer B · Útulná norka: teplé drevo, pilinky a lampička. Hra ako škrečkov domček, večerná pohoda s rodičom. */
+body[data-theme="skrecky"] {
+  --bg: #a8743f; --surface: #fff6e6; --surface-2: #f3e0c0; --border: #d9b98a; --fg: #3b2412; --muted: #6e4f33;
+  --accent: #c8642a; --accent-text: #9a4a1c; --title: #7a3412; --radius: 26px;
+  --box-shadow: 0 10px 0 -4px #b88a55, 0 14px 26px #5a361626;
+  --fP: #5f9e4f; --fE: #c8553d; --fD: #e08e2b; --fS: #7a5ca8; --fR: #d77a9a; --fT: #4f86b8; --fO: #5b4a3e; --fV: #f2c14e;
+  --seg-stroke: #f6e3c2; --seg-sw: 6; --ring-shadow: drop-shadow(0 16px 0 #a8794a) drop-shadow(0 24px 30px #5a361640);
+  --center-bg: radial-gradient(circle at 50% 40%, #fff3d9 0 45%, #f0d39f 46% 60%, #e6c084 61%);
+  background-image: radial-gradient(ellipse at 50% 0%, #ffd98a55, transparent 60%), repeating-linear-gradient(90deg, #00000012 0 3px, transparent 3px 160px), repeating-linear-gradient(178deg, #ffffff0c 0 2px, transparent 2px 22px);
+}
+body[data-theme="skrecky"] .board.ring .center { box-shadow: inset 0 0 0 10px #f3dcb0, inset 0 0 0 13px #c9a06a, inset 0 0 60px #b8874d55; }
+body[data-theme="skrecky"] .box, body[data-theme="skrecky"] .roh { border: 2px solid #f3dcb0; }
+body[data-theme="skrecky"] .btn.primary { background: #c8642a; box-shadow: inset 0 -6px 0 #7a3412; }
+body[data-theme="skrecky"] .logo { background: #c8642a; }
+body[data-theme="skrecky"] .top .brand strong, body[data-theme="skrecky"] .top .brand small { color: #fff6e6; }
+body[data-theme="skrecky"] .box, body[data-theme="skrecky"] .roh { border: 3px solid #e9c58d; }
+body[data-theme="skrecky"] .roh.active { box-shadow: 0 0 0 4px #ffd166, 0 0 24px #ffd16688; }

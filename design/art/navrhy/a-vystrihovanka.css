@@ -1,0 +1,16 @@
+/* Smer A · Vystrihovanka: papier, pastelky a fixka. Online hra vyzerá ako jej vlastná verzia na tlač. */
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap');
+body[data-theme="skrecky"] {
+  --font-h: 'Kalam', cursive; --bg: #fbf7ef; --surface: #fffdf8; --surface-2: #f3ecdf; --border: #2b2b2b; --fg: #2b2b2b; --muted: #5c5650;
+  --accent: #ef6c57; --accent-text: #c2412d; --title: #2b2b2b; --radius: 10px; --box-shadow: 4px 4px 0 #2b2b2b22;
+  --fP: #9ad7a8; --fE: #f5a8a0; --fD: #ffcf94; --fS: #c3b3f2; --fR: #f7bcd6; --fT: #a9cdf7; --fO: #b6b9bf; --fV: #ffe28f;
+  --on-field: #2b2b2b; --on-field-dark: #2b2b2b; --seg-stroke: #2b2b2b; --seg-sw: 3; --ring-shadow: none;
+  --center-bg: #fffdf8;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body[data-theme="skrecky"] .box, body[data-theme="skrecky"] .roh, body[data-theme="skrecky"] .zalozky button, body[data-theme="skrecky"] dialog { border: 2.5px solid #2b2b2b; box-shadow: 4px 4px 0 #2b2b2b; }
+body[data-theme="skrecky"] .board.ring .center { box-shadow: none; border: 3px dashed #2b2b2b; }
+body[data-theme="skrecky"] .board.ring .seg text { paint-order: normal; stroke: none; font-family: 'Kalam'; }
+body[data-theme="skrecky"] .btn { border: 2.5px solid #2b2b2b; box-shadow: 3px 3px 0 #2b2b2b; }
+body[data-theme="skrecky"] .btn.primary { background: #ef6c57; box-shadow: 3px 3px 0 #2b2b2b; }
+body[data-theme="skrecky"] .logo { background: #2b2b2b; }

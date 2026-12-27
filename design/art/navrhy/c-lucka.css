@@ -1,0 +1,14 @@
+/* Smer C · Lúčka: jasné nebo, tráva a veľké sýte tvary. Hra ako slnečné popoludnie vonku, aj na projektore v triede. */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
+body[data-theme="skrecky"] {
+  --font-h: 'Fredoka', system-ui, sans-serif; --bg: #d9f2ff; --surface: #ffffff; --surface-2: #eef9ff; --border: #cfe9f7; --fg: #12324a; --muted: #3e6580;
+  --accent: #ff7a1a; --accent-text: #d1580a; --title: #0b5ea8; --radius: 30px; --box-shadow: 0 8px 0 #b9dff2, 0 14px 28px #0b5ea81f;
+  --fP: #22c55e; --fE: #f43f5e; --fD: #fb923c; --fS: #8b5cf6; --fR: #ec4899; --fT: #3b82f6; --fO: #475569; --fV: #facc15;
+  --seg-stroke: #ffffff; --seg-sw: 8; --ring-shadow: drop-shadow(0 12px 0 #5fbf4a) drop-shadow(0 20px 22px #2f7a2a40);
+  --center-bg: radial-gradient(circle at 50% 30%, #ffffff, #e9fbe2);
+  background-image: linear-gradient(180deg, #bfe8ff 0 55%, #b8eea4 55% 100%);
+}
+body[data-theme="skrecky"] .board.ring .center { box-shadow: inset 0 0 0 10px #c9f0b8, inset 0 0 0 13px #7fd16a; }
+body[data-theme="skrecky"] .box, body[data-theme="skrecky"] .roh { border: 0; }
+body[data-theme="skrecky"] .btn.primary { background: #ff7a1a; box-shadow: inset 0 -6px 0 #c2410c; }
+body[data-theme="skrecky"] .logo { background: #0b5ea8; }
