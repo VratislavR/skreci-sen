@@ -129,3 +129,54 @@ UX: najčitateľnejšie na interaktívnej tabuli, na mobile aj pre prvákov. Cen
 
 **D · Plastelína** ako hlavný vzhľad: najlepšie ukazuje, o čom hra je. Z návrhu **F** by som prevzal veľké odpovede a tvary políčok pre školskú tabuľu a mobil.
 **E** je najkrajší na vytlačenie ako stolová doska.
+
+---
+
+# Tretie kolo: návrhy G, H, I (ilustrované)
+
+Cieľ: graficky krajšie, so svetlom, hĺbkou a predmetmi. Vyskúšať sa dajú v [navrhy.html](https://vratislavr.github.io/skreci-sen/navrhy.html).
+Podľa UI/UX Pro Max: štýly *3D & Hyperrealism* a *Skeuomorphism* (svetlo, vrstvené tiene, materiály), obmedzené rozlíšenie kvôli výkonu,
+vypnuté pohyby pri „obmedziť pohyb“, tlačidlá aspoň 44 px.
+
+## G · Ostrov 3D
+
+> **Celá hra je malý ostrov v oblakoch, ktorý by si dieťa chcelo chytiť do ruky.**
+
+![Návrh G](navrhy/g.jpg)
+
+- **Úspory sú skutočné mince v sklenenom prasiatku.** Test: stav peňazí musí byť vidno aj bez čísla. *Slúži P3.*
+- **Sen stojí na ostrove.** Test: to, na čo sa šetrí, nesmie zmiznúť z obrazovky. *Slúži P3.*
+- **Domčeky a stromy nezakrývajú políčka.** Test: ak predmet zakryje sumu, zmenší sa alebo ide preč. *Slúži P1.*
+
+UX: najviac pôsobí na deti aj rodičov. Vyžaduje zariadenie s 3D grafikou (WebGL); slabšie školské počítače treba vyskúšať.
+
+## H · Stolík pri lampe
+
+> **Skutočná stolová hra na stole pri lampe, s kakaom a koláčikmi.**
+
+![Návrh H](navrhy/h.jpg)
+
+- **Teplé svetlo z jednej lampy.** Test: každý tieň musí padať od nej. *Slúži P2.*
+- **Všetko je z dreva, látky a skla.** Test: predmet, ktorý by doma na stole neležal, sem nepatrí. *Slúži P2.*
+- **Okolie je tmavšie ako doska.** Test: najsvetlejšie sú vždy políčka. *Slúži P1.*
+
+UX: najlepšie osloví rodičov a pripomína tlačenú verziu. V svetlej triede na projektore bude pôsobiť tmavo. Rovnaké nároky na grafiku ako G.
+
+## I · Papierové divadlo
+
+> **Krabička z vrstiev farebného papiera, do ktorej zozadu svieti slnko.**
+
+![Návrh I](navrhy/i.jpg)
+
+- **Hĺbku robia len vrstvy a tiene papiera.** Test: čo sa nedá vystrihnúť nožnicami, tam nepatrí. *Slúži P2.*
+- **Svetlo v strede, tmavý okraj.** Test: oko má skončiť na prasiatku. *Slúži P3.*
+- **V prasiatku je okienko s mincami.** Test: minca pribudne vždy, keď pribudnú úspory. *Slúži P3.*
+
+UX: pekné aj čitateľné, beží na každom zariadení bez 3D a dá sa vytlačiť. Škrečky sú zatiaľ pôvodné, treba ich prekresliť do papierového štýlu.
+
+## Odporúčanie po treťom kole
+
+**I · Papierové divadlo** ako hlavný vzhľad: krása, čitateľnosť, tlač aj slabé počítače naraz. **G · Ostrov 3D** je najefektnejší a hodí sa,
+ak sa hra bude hrať hlavne doma na novších zariadeniach.
+
+3D knižnica three.js 0.180.0 (licencia MIT) je uložená v `js/vendor/`, návrhy ju nesťahujú z cudzej adresy. Modely sú vlastné.

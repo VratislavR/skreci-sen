@@ -68,6 +68,24 @@ small { font-size: 1rem; font-weight: 600; }
 .polky { display: flex; min-height: 0; } .polky button { flex: 1; border: 0; display: flex; align-items: center; justify-content: center; gap: 1.4rem; font: 800 clamp(1.3rem, 2.8vw, 2.7rem)/1.1 var(--nadpis); background: #ffdd4a; }
 .polky .v0 { background: #ff9cc4; } .polky .hod { background: #52d3a6; } .polky .volba .ikona { width: clamp(56px, 9vw, 130px); height: clamp(56px, 9vw, 130px); } .polky button:focus-visible { outline-offset: -10px; }
 
+/* ===== G, H, I: scéna cez celú plochu, dole jeden panel ===== */
+[data-navrh="g"], [data-navrh="h"], [data-navrh="i"] { --nadpis: 'Baloo 2', sans-serif; --text: 'Nunito', sans-serif;
+  --P: #a6e5ab; --E: #ffb0a0; --D: #ffd07a; --S: #cfbbff; --R: #ffbcd6; --T: #a6dbfb; --O: #dcdfe8; --V: #ffe680; }
+[data-navrh="g"] { --ink: #23335c; --bg: #8fd0f5; --panel: #ffffff; --akcia: #ff8a3c; --hrana: #d9631a; background: radial-gradient(ellipse at 50% 35%, #eaf8ff, #a5dcf8 45%, #64b1e6) fixed; }
+[data-navrh="h"] { --ink: #43261a; --bg: #7a4526; --panel: #fff5e3; --akcia: #ffc24b; --hrana: #cf8a1d; background: #7d4728; }
+[data-navrh="i"] { --ink: #17404a; --bg: #0e5560; --panel: #fffaf0; --akcia: #ff9472; --hrana: #d4593a; }
+[data-navrh="h"] .prepinac strong, [data-navrh="i"] .prepinac strong { color: #fff; }
+.n-3d, .n-i { position: relative; height: 100%; overflow: hidden; }
+.platno { position: absolute; inset: 0; } .platno canvas { width: 100%; height: 100%; display: block; }
+.divadlo { position: absolute; inset: 0; width: 100%; height: 100%; padding-bottom: 96px; overflow: visible; }
+.pap { filter: drop-shadow(0 5px 4px #0b2b3366); } .disk text { text-anchor: middle; font: 800 20px var(--nadpis); fill: var(--ink); } .disk .ikona { overflow: visible; } .disk.tu > .pap:first-of-type circle { fill: var(--ink); }
+.hud { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; width: min(1240px, calc(100% - 28px)); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .6rem 1.6rem; padding: .8rem 1.3rem; border-radius: 28px; background: var(--panel); box-shadow: 0 7px 0 #0000001f, 0 18px 40px #00000040; }
+.mam { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.3rem; } .mam li { display: flex; align-items: center; gap: .55rem; font-weight: 800; line-height: 1.1; } .mam .ikona { width: 46px; height: 46px; flex: none; } .mam b { display: block; font: 800 1.45rem/1 var(--nadpis); white-space: nowrap; }
+.hud .karta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; padding-left: 1.6rem; border-left: 3px dotted #00000026; } .hud .karta small { align-self: end; justify-self: start; padding: 0 .8rem; border-radius: 99px; background: var(--f); } .hud h2 { grid-column: 1; align-self: start; font-weight: 800; font-size: clamp(1.2rem, 1.75vw, 1.7rem); } .hud .tl { grid-area: 1 / 2 / 3 / 3; flex-wrap: nowrap; }
+.hud button { min-height: 62px; padding: .3rem 1.1rem; border: 0; border-radius: 20px; font: 800 1.15rem/1.1 var(--nadpis); background: #ffe27a; box-shadow: inset 0 -5px 0 #00000022; transition: transform .16s ease-out; } .hud button:active { transform: translateY(3px) scale(.98); } .hud .volba .ikona { width: 42px; height: 42px; } .hud .v0 { background: #ffb8d3; } .hud .hod { background: var(--akcia); box-shadow: inset 0 -5px 0 var(--hrana); font-size: 1.35rem; padding-inline: 1.8rem; }
+.bez3d { padding: 20vh 2rem; text-align: center; font-size: 1.3rem; }
+@media (max-width: 1100px) { .hud { grid-template-columns: minmax(0, 1fr); } .mam { justify-content: space-around; } .hud .karta { border-left: 0; padding-left: 0; border-top: 3px dotted #00000026; padding-top: .5rem; } .divadlo { padding-bottom: 170px; } }
+
 /* mobil a tablet na výšku */
 @media (max-width: 900px) {
   body { height: auto; min-height: 100dvh; } .prepinac strong { width: 100%; } .prepinac button, .prepinac a { padding-inline: .7rem; font-size: 1rem; }
@@ -76,4 +94,5 @@ small { font-size: 1rem; font-weight: 600; }
   .n-e { grid-template-rows: auto auto; align-content: start; } .krajina { height: auto; } .kamen text { font-size: 25px; } .kniha { grid-template-columns: 1fr 1fr; } .kniha .karta { grid-column: 1 / -1; grid-row: 1; border: 0; } .kniha .sn { grid-column: 1 / -1; }
   .stav { font-size: 1.2rem; } .stav .ikona { width: 32px; height: 32px; } .stav b { margin-right: .4rem; } .n-f { height: calc(100dvh - 146px); min-height: 560px; } .mapka { grid-template-columns: repeat(15, minmax(0, 1fr)); } .pruh { grid-template-columns: 2fr 1.2fr 1fr; } .dalsie:nth-child(n+4) { display: none; } .dalsie.tu { width: 100%; height: auto; } .polky button { flex-direction: column; text-align: center; gap: .4rem; }
 }
+@media (max-width: 620px) { .prepinac { flex-wrap: nowrap; overflow-x: auto; } .prepinac strong { display: none; } .prepinac button, .prepinac a { flex: none; } .mam { gap: .5rem; } .mam li { font-size: .85rem; gap: .3rem; } .mam .ikona { width: 32px; height: 32px; } .mam b { font-size: 1.15rem; } .hud { padding: .7rem .8rem; } .hud .karta { grid-template-columns: minmax(0, 1fr); gap: .4rem; } .hud .tl { grid-area: auto; gap: .5rem; } .hud .tl button { flex: 1; min-width: 0; padding-inline: .5rem; font-size: 1rem; justify-content: center; gap: .4rem; } .hud .volba .ikona { width: 32px; height: 32px; } .divadlo { padding-bottom: 0; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

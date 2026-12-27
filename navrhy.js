@@ -1,11 +1,11 @@
-// Klikateľné návrhy vzhľadu D, E, F. Políčka berie z data.js; pravidlá sú len naznačené (plná hra je v ui.js + engine.js).
+// Klikateľné návrhy vzhľadu D – I (3D scény G a H sú v navrhy3d.js). Políčka berie z data.js; pravidlá sú len naznačené (plná hra je v ui.js + engine.js).
 import { DOSKA, SNY, VRECKOVE } from './data.js';
 import { ikona } from './js/ikony.js';
 import { skrecok } from './js/skrecok.js';
 
 const $ = id => document.getElementById(id), N = DOSKA.length, sen = SNY[0];
-const s = { pole: 0, kamos: 4, pras: 45, pen: 25, usm: 2, hod: 0, bezi: false, vybrane: true };
-let navrh = ['d', 'e', 'f'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'd';
+const s = { pole: 0, kamos: 4, pras: 45, pen: 25, usm: 2, hod: 0, bezi: false, vybrane: true, cena: sen.cena };
+let navrh = 'defghi'.includes(location.hash.slice(1) || '-') ? location.hash.slice(1) : 'g';
 
 const suma = f => ({ V: `+${f.suma} €`, P: `+${f.suma} €`, E: `−${f.suma} €`, D: `${f.suma} €`, S: '?', R: 'papá', T: `${f.suma} €`, O: 'pauza' })[f.t];
 const DRUH = { V: 'Štart', P: 'Zarobíš', E: 'Potrebujem', D: 'Chcem', S: 'Prekvapenie', R: 'Prasiatko', T: 'Darček', O: 'Oddych' };
@@ -84,8 +84,55 @@ function f() {
     <div class="polky">${tlacidla()}</div></div>`;
 }
 
+// ---------- spoločný panel pre G, H, I ----------
+const panel = () => `<ul class="mam"><li>${ikona('🐷')}<span>Prasiatko<b>${s.pras} €</b></span></li><li>${ikona('👛')}<span>Peňaženka<b>${s.pen} €</b></span></li><li>${ikona(sen.ikona)}<span>${sen.nazov}<b>${sen.cena} €</b></span></li></ul>${karta()}`;
+
+// ---------- G, H · 3D ----------
+let svet3d = null;
+async function kresli3d() {
+  if (svet3d?.navrh !== navrh) {
+    const moj = svet3d = { navrh };
+    $('javisko').innerHTML = `<div class="n-3d"><div class="platno" role="img" aria-label="Hracia doska so škrečkami a skleneným prasiatkom"></div><div class="hud"></div></div>`;
+    const host = document.querySelector('.platno');
+    try { const { scena } = await import('./navrhy3d.js'); const z = await scena(host, navrh, s, suma); if (svet3d === moj) moj.zmena = z.zmena; else z.zastav(); }
+    catch (chyba) { console.warn(chyba); host.innerHTML = '<p class="bez3d">Tento prehliadač nevie ukázať 3D. Pozri si návrh I · Papierové divadlo.</p>'; }
+  }
+  document.querySelector('.hud').innerHTML = panel(); svet3d?.zmena?.();
+}
+
+// ---------- I · Papierové divadlo: vrstvy papiera s tieňmi, svetlo prichádza zozadu ----------
+const hladka = P => `M${P[0]}` + P.map((b, i) => { const n = P.length, a = P[(i + n - 1) % n], c = P[(i + 1) % n], z = P[(i + 2) % n]; return `C${b[0] + (c[0] - a[0]) / 6} ${b[1] + (c[1] - a[1]) / 6} ${c[0] - (z[0] - b[0]) / 6} ${c[1] - (z[1] - b[1]) / 6} ${c}`; }).join('') + 'Z';
+const vlna = (rx, ry, amp, n, f) => hladka(Array.from({ length: n * 4 }, (_, i) => { const a = i / (n * 4) * 2 * Math.PI, k = 1 + amp * Math.sin(n * a + f); return [800 + rx * Math.cos(a) * k, 390 + ry * Math.sin(a) * k]; }));
+const papier = (d, c, x = '') => `<path d="${d}" fill="${c}" class="pap" ${x}/>`;
+const ramik = (rx, ry, amp, n, f, c) => papier(`M-500-300H2100V1300H-500Z${vlna(rx, ry, amp, n, f)}`, c, 'fill-rule="evenodd"');
+const listok = (c, v = 60) => `<path d="M0 0Q${v * .42}-${v * .45} 0-${v}Q-${v * .42}-${v * .45} 0 0Z" fill="${c}"/><path d="M0-4V-${v * .8}" stroke="#ffffff55" stroke-width="2"/>`;
+const vetva = (x, y, r, k, c, c2) => `<g class="pap" transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M0 0Q18-110-6-230" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>${[0, 1, 2, 3, 4, 5].flatMap(i => [-1, 1].map(z => `<g transform="translate(${6 - i} ${-30 - i * 36}) rotate(${z * (62 - i * 6)})">${listok(i % 2 ? c : c2, 74 - i * 5)}</g>`)).join('')}<g transform="translate(-6 -226)">${listok(c2, 60)}</g></g>`;
+const kvietok = (x, y, k, c, c2 = '#ffd166') => `<g class="pap" transform="translate(${x} ${y}) scale(${k})">${[0, 1, 2, 3, 4, 5, 6].map(i => `<ellipse cx="0" cy="-25" rx="13" ry="25" fill="${c}" transform="rotate(${i * 51.4})"/>`).join('')}${[0, 1, 2, 3, 4, 5, 6].map(i => `<ellipse cx="0" cy="-15" rx="6" ry="14" fill="#ffffff55" transform="rotate(${i * 51.4 + 25})"/>`).join('')}<circle r="12" fill="${c2}"/></g>`;
+const oblak = (x, y, k) => `<g class="pap visi" transform="translate(${x} ${y}) scale(${k})"><path d="M0-420V-34" stroke="#ffffffaa" stroke-width="2"/><path d="M-70 18q-34 0-34-28t36-28q6-34 44-34 32 0 42 28 40-8 46 26 4 36-34 36z" fill="#fffdf6"/></g>`;
+const papPras = () => `<g transform="translate(628 268)"><g class="pap"><path d="M96 214v44h40v-30M222 228v30h40v-44" fill="#e8638f"/><path d="M42 128q-34-14-30 14t22-2" fill="none" stroke="#e8638f" stroke-width="9" stroke-linecap="round"/><path d="M212 40q14-44 62-38-2 44-30 62z" fill="#e8638f"/></g>
+  <g class="pap"><ellipse cx="178" cy="138" rx="146" ry="108" fill="#ff9dbd"/></g><g class="pap"><rect x="296" y="104" width="50" height="66" rx="24" fill="#ffc0d5"/></g><circle cx="314" cy="128" r="5" fill="#a83c64"/><circle cx="314" cy="148" r="5" fill="#a83c64"/><circle cx="266" cy="104" r="8" fill="#3a1d33"/><circle cx="269" cy="101" r="2.6" fill="#fff"/>
+  <clipPath id="okno"><ellipse cx="158" cy="146" rx="88" ry="72"/></clipPath><ellipse cx="158" cy="146" rx="88" ry="72" fill="#7d2b4d"/><g clip-path="url(#okno)">${Array.from({ length: 60 }, (_, i) => i).filter(i => Math.floor(i / 10) < pct() / 100 * 6.4).map(i => { const r = Math.floor(i / 10), x = 76 + (i % 10) * 18 + (r % 2) * 9, y = 208 - r * 22; return `<circle cx="${x}" cy="${y + 3}" r="15" fill="#7d2b4d" opacity=".45"/><circle cx="${x}" cy="${y}" r="15" fill="#ffc53d"/><circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#e08e1b" stroke-width="2.5"/>`; }).join('')}</g>
+  <path fill-rule="evenodd" class="pap" d="M58 146a100 84 0 10200 0 100 84 0 10-200 0zM70 146a88 72 0 11176 0 88 72 0 11-176 0z" fill="#ffc0d5"/><path d="M146 38h64" stroke="#a83c64" stroke-width="11" stroke-linecap="round"/></g>`;
+function i() {
+  const B = Array.from({ length: 16 }, (_, k) => { const a = k / 16 * 2 * Math.PI - 2.3, v = 1 + .05 * Math.sin(4 * a); return [800 + 615 * Math.cos(a) * v, 398 + 274 * Math.sin(a) * v]; });
+  mer.setAttribute('d', hladka(B)); const K = DOSKA.map((_, k) => mer.getPointAtLength(mer.getTotalLength() * k / N));
+  const FARBY = { P: '#a9dd9f', E: '#ff9f8c', D: '#ffcb69', S: '#cdb7f4', R: '#ffb3cc', T: '#9ed8ee', O: '#dcd9d2', V: '#ffe27a' }, vloz = (h, x, y, v) => h.replace('<svg', `<svg x="${x}" y="${y}" width="${v}" height="${v}"`);
+  return `<div class="n-i"><svg class="divadlo" viewBox="${innerWidth <= 620 ? `${Math.min(1100, Math.max(0, K[s.pole].x - 250))} ${K[s.pole].y - 260} 500 760` : '0 0 1600 800'}" preserveAspectRatio="xMidYMid ${innerWidth <= 620 ? 'slice' : 'meet'}" role="img" aria-label="Papierová hracia doska s ${N} políčkami">
+    <defs><radialGradient id="ziar" cx=".5" cy=".46" r=".52"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffe9ae"/><stop offset="1" stop-color="#ffc27a"/></radialGradient></defs>
+    <rect x="-500" y="-300" width="2600" height="1600" fill="url(#ziar)"/><g class="luce">${Array.from({ length: 18 }, (_, k) => `<path d="M800 400L${800 + 1500 * Math.cos(k * .349)} ${400 + 1500 * Math.sin(k * .349)}L${800 + 1500 * Math.cos(k * .349 + .15)} ${400 + 1500 * Math.sin(k * .349 + .15)}Z" fill="#fff" opacity=".28"/>`).join('')}</g>
+    ${papier('M-600 600L250 560Q420 330 640 450T1050 390t330 150L2200 640V1300H-600z', '#ffb48a')}${papier('M-600 640L230 600Q500 440 760 520t360-30 280 100L2200 660V1300H-600z', '#f98b7f')}${papier('M-600 680L230 640Q480 520 800 585t600 20L2200 680V1300H-600z', '#5fb9a4')}
+    ${kvietok(470, 585, .8, '#fff2d2')}${kvietok(1125, 590, .9, '#ffb3cc')}${kvietok(560, 625, .55, '#ffd166', '#ff7a59')}${kvietok(1040, 630, .6, '#fff2d2')}${vetva(425, 640, -8, .75, '#2f8f86', '#7fcfb6')}${vetva(1185, 640, 10, .85, '#2f8f86', '#7fcfb6')}${papPras()}
+    <g transform="translate(1048 330) scale(1.35)"><g class="pap"><circle cx="32" cy="32" r="52" fill="#fffdf6"/><circle cx="32" cy="32" r="45" fill="none" stroke="#ffd166" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/></g>${vloz(ikona(sen.ikona), -2, -4, 68)}</g>
+    ${ramik(790, 450, .05, 5, .4, '#8fd3bd')}${ramik(850, 490, .06, 6, 2, '#3fa596')}
+    ${vetva(120, 420, 40, 1.1, '#2b8a80', '#9adfc6')}${vetva(1490, 430, -38, 1.15, '#2b8a80', '#9adfc6')}${ramik(915, 530, .06, 7, 1, '#1d7a78')}${ramik(985, 575, .055, 6, 3, '#0e5560')}
+    ${oblak(330, 118, .8)}${oblak(1290, 104, .95)}${oblak(560, 62, .55)}${vetva(30, 830, 22, 1.3, '#17767a', '#4fb9a5')}${vetva(150, 850, 4, 1, '#ff7a59', '#ffb18f')}${vetva(1570, 830, -22, 1.35, '#17767a', '#4fb9a5')}${vetva(1450, 850, -5, 1, '#ff7a59', '#ffb18f')}${kvietok(70, 90, 1.5, '#ff7a59')}${kvietok(150, 40, .95, '#ffd9a0')}${kvietok(1530, 95, 1.5, '#ff9dbd')}${kvietok(1450, 45, .9, '#fff2d2')}${kvietok(60, 740, 1.1, '#ffd166', '#ff7a59')}${kvietok(1545, 735, 1.1, '#ff7a59')}
+    ${papier(`${hladka(B.map(([x, y]) => [800 + (x - 800) * 1.115, 392 + (y - 392) * 1.21]))}${hladka(B.map(([x, y]) => [800 + (x - 800) * .885, 392 + (y - 392) * .79]))}`, '#fff6e0', 'fill-rule="evenodd"')}
+    ${DOSKA.map((f, k) => { const { x, y } = K[k]; return `<g class="disk${k === s.pole ? ' tu' : ''}"><title>${f.nazov}</title><g class="pap"><circle cx="${x}" cy="${y}" r="45" fill="#fffdf6"/></g><circle cx="${x}" cy="${y}" r="39" fill="${FARBY[f.t]}"/>${vloz(ikona(f.ikona), x - 23, y - 33, 46)}<text x="${x}" y="${y + 30}">${suma(f)}</text></g>`; }).join('')}
+    ${[[s.kamos, 1], [s.pole, 0]].map(([k, z]) => { const { x, y } = K[k], r = Math.hypot(x - 800, y - 392); return `<g class="pap">${vloz(z ? skrecok('#1c7ed6', true) : skrecok('#e03131', false), x - 42 + 64 * (x - 800) / r, y - 48 + 50 * (y - 392) / r, 84)}</g>`; }).join('')}</svg><div class="hud">${panel()}</div></div>`;
+}
+
 const kresli = () => {
-  $('javisko').innerHTML = { d, e, f }[navrh]();
+  if ('gh'.includes(navrh)) kresli3d(); else { svet3d = null; $('javisko').innerHTML = { d, e, f, i }[navrh](); }
   document.body.dataset.navrh = navrh;
   document.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', b.dataset.n === navrh));
 };
