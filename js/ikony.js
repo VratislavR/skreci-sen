@@ -1,0 +1,32 @@
+// Kreslené ikony políčok namiesto emoji: na každom zariadení aj na papieri vyzerajú rovnako.
+// Obrys preberá farbu z CSS premennej --ink. Kľúč = emoji z data.js, aby sa dáta nemuseli meniť.
+const K = {
+  '🏁': '<path d="M16 58V8" fill="none"/><path d="M16 10h34l-7 11 7 11H16z" fill="#ff7b6b"/><circle cx="29" cy="21" r="5" fill="#fff"/>',
+  '🐕': '<path d="M14 18Q4 20 8 40q6 2 9-4zM50 18q10 2 6 22-6 2-9-4z" fill="#8a5a3b"/><rect x="14" y="12" width="36" height="40" rx="17" fill="#e8b27d"/><ellipse cx="32" cy="41" rx="11" ry="9" fill="#fff"/><circle cx="25" cy="28" r="2.5" fill="var(--ink)"/><circle cx="39" cy="28" r="2.5" fill="var(--ink)"/><ellipse cx="32" cy="37" rx="4" ry="3" fill="var(--ink)"/><path d="M32 40v4" fill="none"/>',
+  '🍭': '<path d="M32 38v22" fill="none"/><circle cx="32" cy="24" r="18" fill="#ff8fb8"/><path d="M32 24q6-5 9 1t-7 11-17-6 4-18 21 1" fill="none" stroke="#fff"/>',
+  '❓': '<rect x="14" y="6" width="36" height="52" rx="7" fill="#fff"/><path d="M24 25q0-9 8-9t8 8q0 6-8 9v4" fill="none" stroke-width="5"/><circle cx="32" cy="46" r="3.4" fill="var(--ink)" stroke="none"/>',
+  '🛒': '<path d="M16 28Q32-6 48 28" fill="none"/><path d="M8 28h48l-6 28H14z" fill="#e9b872"/><path d="M23 34l2 16M32 34v16M41 34l-2 16" fill="none"/>',
+  '✏️': '<path d="M12 52l4-15L43 10l11 11-27 27z" fill="#ffc93c"/><path d="M43 10l5-4 10 10-4 5z" fill="#ff8fa3"/><path d="M12 52l4-15 11 11z" fill="#fff1d6"/>',
+  '🐷': '<path d="M12 20L10 6l15 6zM52 20l2-14-15 6z" fill="#ff8fb8"/><circle cx="32" cy="34" r="24" fill="#ffb3cf"/><ellipse cx="32" cy="41" rx="11" ry="8" fill="#ff8fb8"/><circle cx="28" cy="41" r="2" fill="var(--ink)"/><circle cx="36" cy="41" r="2" fill="var(--ink)"/><circle cx="22" cy="28" r="2.6" fill="var(--ink)"/><circle cx="42" cy="28" r="2.6" fill="var(--ink)"/>',
+  '🍋': '<path d="M44 6l-9 18" fill="none"/><path d="M14 22h36l-5 36H19z" fill="#e8f7ff"/><path d="M16 34h32l-3 24H19z" fill="#ffe066" stroke="none"/><path d="M14 22h36l-5 36H19z" fill="none"/><circle cx="17" cy="20" r="10" fill="#ffd21f"/><path d="M17 14v12M11 20h12" fill="none" stroke="#fff"/>',
+  '🎮': '<path d="M18 18h28q12 2 13 24 0 12-10 8l-7-8H22l-7 8Q5 54 5 42 6 20 18 18z" fill="#8f9bff"/><path d="M21 25v10M16 30h10" fill="none"/><circle cx="42" cy="27" r="3" fill="#ffc93c"/><circle cx="48" cy="33" r="3" fill="#ff7b6b"/>',
+  '🐶': '<path d="M8 32L32 10l24 22v26H8z" fill="#ff9c6b"/><path d="M22 58V44q0-10 10-10t10 10v14z" fill="#5b4636"/><path d="M4 34L32 8l28 26" fill="none"/>',
+  '🚗': '<path d="M6 44V32l9-3 6-13h22l8 13 7 3v12z" fill="#59b8ff"/><path d="M20 29l4-8h7v8zM36 21h5l5 8H36z" fill="#fff"/><circle cx="19" cy="45" r="7" fill="#fff"/><circle cx="46" cy="45" r="7" fill="#fff"/>',
+  '🎁': '<rect x="10" y="28" width="44" height="30" rx="3" fill="#ff8fa3"/><rect x="6" y="18" width="52" height="12" rx="3" fill="#ff6b86"/><path d="M27 18h10v40H27z" fill="#ffe066"/><path d="M32 18Q12 16 19 7t13 11q6-20 13-11T32 18z" fill="#ffe066"/>',
+  '🤒': '<circle cx="32" cy="34" r="23" fill="#ffd97a"/><path d="M11 25q21-14 42 0l-1 6q-20-11-40 0z" fill="#fff"/><path d="M20 36h6M38 36h6M27 49q5-5 10 0" fill="none"/><path d="M36 47l16 7" fill="none" stroke="#ff5c5c" stroke-width="5"/>',
+  '💌': '<rect x="6" y="14" width="52" height="38" rx="5" fill="#fff"/><path d="M6 18l26 20 26-20" fill="none"/><path d="M32 46q-14-9-9-16 5-5 9 1 4-6 9-1 5 7-9 16z" fill="#ff5c8a"/>',
+  '🧸': '<circle cx="17" cy="15" r="8" fill="#c98d5b"/><circle cx="47" cy="15" r="8" fill="#c98d5b"/><circle cx="32" cy="32" r="23" fill="#dba671"/><ellipse cx="32" cy="41" rx="10" ry="8" fill="#fff1d6"/><circle cx="23" cy="28" r="2.6" fill="var(--ink)"/><circle cx="41" cy="28" r="2.6" fill="var(--ink)"/><ellipse cx="32" cy="38" rx="3.5" ry="2.5" fill="var(--ink)"/>',
+  '🍦': '<path d="M18 32l14 28 14-28z" fill="#e9b872"/><circle cx="32" cy="20" r="15" fill="#ffc2d9"/><path d="M15 30q5 8 9 1 4 8 8 1 4 7 8 0 5 6 9-2" fill="#ffc2d9"/><circle cx="32" cy="6" r="4" fill="#ff5c5c"/>',
+  '🚌': '<rect x="5" y="14" width="54" height="34" rx="8" fill="#ffc93c"/><path d="M11 21h11v11H11zM26 21h11v11H26zM41 21h12v11H41z" fill="#e8f7ff"/><circle cx="18" cy="49" r="6" fill="#fff"/><circle cx="46" cy="49" r="6" fill="#fff"/>',
+  '🍂': '<path d="M12 54Q2 16 54 8q2 48-34 40" fill="#ff9c4a"/><path d="M8 60Q22 40 42 22M25 42l-2-14M32 33h12" fill="none"/>',
+  '🤝': '<path d="M32 56Q4 38 10 20 20 6 32 20 44 6 54 20 60 38 32 56z" fill="#ff7b9c"/><path d="M20 32l8 8 16-16" fill="none" stroke="#fff" stroke-width="5"/>',
+  '🃏': '<rect x="8" y="14" width="30" height="42" rx="5" fill="#8fd3ff" transform="rotate(-10 23 35)"/><rect x="25" y="10" width="30" height="42" rx="5" fill="#fff" transform="rotate(8 40 31)"/><path d="M40 20l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#ffc93c"/>',
+  '🌷': '<path d="M32 34v26M32 54Q16 54 14 42q14 0 18 12 4-12 18-12-2 12-18 12" fill="#63c77d"/><path d="M16 10l8 6 8-10 8 10 8-6q2 28-16 28T16 10z" fill="#ff7b9c"/>',
+  '🎒': '<path d="M23 14q0-9 9-9t9 9" fill="none"/><rect x="11" y="13" width="42" height="46" rx="14" fill="#59b8ff"/><rect x="18" y="36" width="28" height="17" rx="5" fill="#ffe066"/><path d="M11 30h42" fill="none"/>',
+  '🧢': '<path d="M8 42Q8 14 32 14t24 28z" fill="#ff7b6b"/><path d="M20 40q0-18 12-26 12 8 12 26" fill="none"/><rect x="5" y="40" width="54" height="12" rx="6" fill="#fff"/><circle cx="32" cy="11" r="6" fill="#fff"/>',
+  '🍟': '<path d="M16 30V12h7v18M25 30V6h7v24M34 30V9h7v21M42 30V14h7v16" fill="#ffd54a"/><path d="M10 27q22 10 44 0l-5 32H15z" fill="#ff6b5e"/>',
+  '📚': '<rect x="8" y="42" width="48" height="13" rx="3" fill="#59b8ff"/><rect x="13" y="28" width="42" height="13" rx="3" fill="#ffc93c"/><rect x="9" y="14" width="40" height="13" rx="3" fill="#63c77d"/><path d="M18 14v13M22 28v13M17 42v13" fill="none"/>',
+  '🚲': '<circle cx="15" cy="43" r="12" fill="#fff"/><circle cx="49" cy="43" r="12" fill="#fff"/><path d="M15 43l9-20h18l7 20M24 23l9 20h-18M33 43l9-20-3-8h8M19 18h9" fill="none" stroke-width="4"/>',
+  '👛': '<path d="M8 24h48v26q0 6-6 6H14q-6 0-6-6z" fill="#ffc93c"/><path d="M8 24l34-14 6 14z" fill="#ffe08a"/><circle cx="46" cy="40" r="5" fill="#fff"/>',
+};
+export const ikona = (e, atr = '') => K[e] ? `<svg class="ikona" viewBox="0 0 64 64" ${atr} aria-hidden="true"><g stroke="var(--ink, #2b2b2b)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${K[e]}</g></svg>` : '';

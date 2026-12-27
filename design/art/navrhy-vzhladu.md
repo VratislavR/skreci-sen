@@ -72,3 +72,60 @@ Pozor: najmenej osobitý, podobne vyzerá veľa detských aplikácií.
 
 **A · Vystrihovanka.** Najlepšie spája online hru s verziou na tlač, je najosobitejšia a rodičom sa ukáže ako „naša“ hra, nie ďalšia aplikácia.
 Ak sa bude hrať najmä v triede na projektore, vyber **C · Lúčka**.
+
+---
+
+# Druhé kolo: návrhy D, E, F
+
+Smery A – C menili farby a povrchy tej istej kruhovej dosky. Tieto tri menia **tvar dosky a rozloženie obrazovky**.
+Dajú sa vyskúšať: [navrhy.html](https://vratislavr.github.io/skreci-sen/navrhy.html) (hod, pohyb a voľba; pravidlá sú len naznačené).
+
+Použité skilly: `art-bible` z Claude Code Game Studios (jednovetové pravidlo, zásady s testom a pilierom, oddelený pohľad UX)
+a UI/UX Pro Max (štýl *Claymorphism*, písmo, veľkosť dotykových plôch, zákaz emoji ikon).
+
+## D · Plastelína
+
+> **Prasiatko je hrdina obrazovky a všetko okolo neho je z plastelíny.**
+
+![Návrh D](navrhy/d.jpg)
+
+- **Prasiatko sa zospodu plní.** Test: keď treba vybrať, čo bude najväčšie, je to vždy prasiatko. *Slúži P3.*
+- **Čo sa dá stlačiť, je hrubé a stlačí sa.** Test: tlačidlo bez spodnej hrany nie je tlačidlo. *Slúži P1.*
+- **Doska je rám 10 × 7**, teda presne 30 políčok. Test: do stredu nepatrí nič okrem prasiatka, sna a karty. *Slúži P1.*
+
+UX: suma v prasiatku je najväčší údaj, to sedí s cieľom hry. Na mobile sa rám zmení na mriežku pod kartou a treba posúvať.
+
+## E · Cesta krajinou
+
+> **Doska je obrázok z rozprávkovej knižky, cez ktorý vedie chodník.**
+
+![Návrh E](navrhy/e.jpg)
+
+- **Políčka sú kamene na chodníku.** Test: keď nie je jasné, kam sa ide ďalej, ukáže to chodník, nie šípka. *Slúži P2.*
+- **Krajina je tlmená, políčka svetlejšie.** Test: čo sa nedá stlačiť, nesmie byť sýtejšie ako políčko. *Slúži P1.*
+- **Peniažky majú stále miesto v knihe dole.** Test: do krajiny sa nepíšu čísla okrem súm na políčkach. *Slúži P3.*
+
+UX: písmo Andika je navrhnuté pre začínajúcich čitateľov. Na mobile je krajina príliš malá na čítanie súm, tam by sa musela priblížiť na škrečka.
+
+## F · Krok za krokom
+
+> **Na obrazovke je naraz len jedna otázka a dve obrovské odpovede.**
+
+![Návrh F](navrhy/f.jpg)
+
+- **Každý druh políčka má vlastný tvar**: kruh zarobíš, štvorec potrebujem, kvet chcem, srdce darček. Test: políčko sa musí dať spoznať aj čiernobielo. *Slúži P1.*
+- **Odpoveď je polovica obrazovky.** Test: keď sa niečo nezmestí vedľa dvoch odpovedí, ide preč. *Slúži P1.*
+- **Čím bližšie políčko, tým väčšie.** Test: dôležité je to, čo príde teraz. *Slúži P2.*
+
+UX: najčitateľnejšie na interaktívnej tabuli, na mobile aj pre prvákov. Cena: deti nevidia celú dosku ako obrázok, len pásik navrchu, a menej to pripomína stolovú hru.
+
+## Spoločné
+
+- 27 kreslených ikon namiesto emoji je hotových v [js/ikony.js](../../js/ikony.js), dajú sa použiť v ktoromkoľvek smere.
+- Políčka rozlišuje ikona a nápis, nie len farba. Kontrast textu na políčkach je vo všetkých troch aspoň 4,5 : 1, tlačidlá majú aspoň 44 px.
+- UI/UX Pro Max odporučil písmo Fredoka, ale chýba mu č a ň. V návrhu D je preto Baloo 2. **Týka sa to aj smeru C**, tam treba písmo tiež vymeniť.
+
+## Odporúčanie po druhom kole
+
+**D · Plastelína** ako hlavný vzhľad: najlepšie ukazuje, o čom hra je. Z návrhu **F** by som prevzal veľké odpovede a tvary políčok pre školskú tabuľu a mobil.
+**E** je najkrajší na vytlačenie ako stolová doska.
